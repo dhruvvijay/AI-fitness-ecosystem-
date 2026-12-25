@@ -1,0 +1,34 @@
+services:
+  - type: keyvalue
+    name: pulsefit-cache
+    plan: free
+    region: frankfurt
+    ipAllowList: []
+    maxmemoryPolicy: noeviction
+  - type: web
+    name: pulsefit-private-test
+    runtime: docker
+    branch: pulsefit-render-free
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: frankfurt
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PULSE_RENDER_FREE
+        value: "1"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: pulsefit-cache
+          property: connectionString
+      - key: DATABASE_URL
+        sync: false
+      - key: PULSE_OWNER_EMAIL
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false

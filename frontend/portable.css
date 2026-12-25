@@ -1,0 +1,96 @@
+@font-face {
+  font-family: "Inter Variable";
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: "Manrope Variable";
+  src: url("@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2");
+  font-weight: 200 800;
+}
+body {
+  background: var(--bg);
+}
+#offline:not(:empty) {
+  text-align: center;
+  color: #1148cd;
+  font-size: 13px;
+  padding: 8px;
+}
+.journal .panel {
+  overflow-wrap: anywhere;
+}
+.journal input[type="date"] {
+  min-width: 0;
+}
+.journal .stack > .bar > .brand + button {
+  min-height: 44px;
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+}
+.journal .pair button:hover {
+  border-color: #6899ff;
+}
+.journal :focus-visible {
+  outline: 3px solid #6094f9;
+  outline-offset: 3px;
+}
+@media (min-width: 850px) {
+  .journal main {
+    max-width: 1000px;
+    padding: 44px 5% 64px;
+  }
+  .journal .phone-tabs {
+    position: sticky;
+    top: 0;
+    order: -1;
+    margin: 0;
+    width: 210px;
+    flex: none;
+    height: 100vh;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 48px 18px;
+    border-right: 1px solid var(--line);
+    box-shadow: none;
+  }
+  .journal .phone-tabs button {
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    gap: 16px;
+  }
+  .journal .phone-tabs button:hover {
+    background: #eff5ff;
+    border-radius: 14px;
+  }
+  .journal .deviceHero {
+    padding: 30px 40px;
+  }
+  .journal .deviceHero h2 {
+    font-size: 46px !important;
+  }
+  .journal .pair .panel {
+    padding: 24px;
+  }
+  .journal .panel.stack {
+    padding: 28px;
+  }
+  .journal .phone-tabs:before {
+    content: "JOURNAL";
+    letter-spacing: 2px;
+    color: #637494;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 0 16px 16px;
+  }
+}
+@media (min-width: 1120px) {
+  .journal .deviceHero + .pair {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
